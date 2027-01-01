@@ -22,6 +22,7 @@ document.addEventListener('click',event=>{
  const route=resolve(a.getAttribute('href'));if(route){event.preventDefault();window.parent.postMessage({type:'navmor:navigate',path:route},parentOrigin);}
 });
 if(!parentOrigin)return;
+document.documentElement?.classList.add('navmor-embedded');
 let prev=0;
 function height(){const h=Math.ceil(document.body.getBoundingClientRect().height);if(h>=320&&h<=30000&&h!==prev){prev=h;window.parent.postMessage({type:'navmor:height',height:h},parentOrigin)}}
 const observer=new ResizeObserver(height);observer.observe(document.body);window.addEventListener('load',height);height();

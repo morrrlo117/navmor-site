@@ -6,6 +6,6 @@ window.addEventListener('message',e=>{
  if(e.origin!=='https://morrrlo117.github.io'||!e.data||typeof e.data!=='object')return;
  const id=known[e.data.type];if(!id)return;
  const frame=document.getElementById(id);if(!frame||e.source!==frame.contentWindow)return;
- const h=Number(e.data.height);if(Number.isFinite(h)&&h>=200&&h<=25000)frame.style.height=Math.ceil(h)+'px';
+ const h=Number(e.data.height),min=id==='navmor-resources-frame'?72:200;if(Number.isFinite(h)&&h>=min&&h<=25000)frame.style.height=Math.ceil(h)+'px';
 });
 })();
