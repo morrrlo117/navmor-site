@@ -1,31 +1,15 @@
-<!-- =========================================
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#110f0d"><meta name="navmor-pages-base" content="./"><meta name="navmor-routes" content="[&quot;&quot;,&quot;about&quot;,&quot;soundtrack&quot;,&quot;polden-game&quot;,&quot;labbunker&quot;,&quot;contacts&quot;,&quot;mobile&quot;,&quot;lore-shtopalshik&quot;,&quot;lore-polden&quot;,&quot;lore-extractor&quot;,&quot;lore-integrator&quot;,&quot;lore-slomshik&quot;,&quot;lore-set-nav-navmor&quot;]"><title>Главная | НавьМор — тестовая сборка</title><link rel="icon" href="./assets/images/brand/emblem.jpg"><link rel="stylesheet" href="./site.css"></head><body><a class="skip-link" href="#main-content">К содержанию</a><header class="site-header"><a class="brand-lockup" href="./" aria-label="НавьМор — главная"><img src="./assets/images/brand/emblem.jpg" width="48" height="48" alt=""><span><b>NAV’MOR</b><small>НАВЬМОР / ПРОЕКТ</small></span></a><nav class="site-nav" aria-label="Разделы сайта"><a href="./" aria-current="page">Главная</a><a href="./about/">Лор</a><a href="./soundtrack/">Саундтрек</a><a href="./polden-game/">Излучатель</a><a href="./labbunker/">Лаборатория</a><a href="./contacts/">Контакты</a></nav><a class="header-cta" href="https://t.me/navmor" target="_blank" rel="noopener noreferrer">Дневник ↗</a></header><main id="main-content"><section class="scene-shell" aria-label="Интерактивные терминалы"><div class="scene-caption"><span><i></i> СЕТЬ / ВХОДНОЙ УЗЕЛ</span><span class="desktop-hint">Найдите пять терминалов на сцене</span><span class="mobile-hint">Выберите узел ниже</span></div><!-- =========================================
      ИНТЕРАКТИВНАЯ ВЕРСИЯ
      ДЕСКТОП И ПЛАНШЕТ
 ========================================= -->
-<script>
-(function(){
 
-  const isMobile =
-    window.matchMedia(
-      "(max-width:700px)"
-    ).matches;
-
-
-  if(isMobile){
-
-    window.location.href = "https://navmor.ru/mobile";
-
-  }
-
-})();
-</script>
 
 <div class="navmor-eye" id="navmor-eye">
 
   <!-- Фоновая сцена -->
   <img
     class="navmor-eye__base"
-    src="https://static.tildacdn.com/tild3065-6334-4539-b435-636363353363/back1.webp"
+    src="./assets/images/home/back1.webp"
     alt=""
     draggable="false"
   >
@@ -33,7 +17,7 @@
   <!-- Полноразмерный слой зрачка -->
   <img
     class="navmor-eye__pupil"
-    src="https://static.tildacdn.com/tild3335-3337-4131-a637-653264633966/pulp.webp"
+    src="./assets/images/home/pupil.webp"
     alt=""
     draggable="false"
   >
@@ -42,28 +26,28 @@
 
   <img
     class="navmor-overlay navmor-overlay--1"
-    src="https://static.tildacdn.com/tild3139-6162-4832-a234-616638383462/ChatGPT_Image_3__202.webp"
+    src="./assets/images/home/monitor-1.webp"
     alt=""
     draggable="false"
   >
 
   <img
     class="navmor-overlay navmor-overlay--2"
-    src="https://static.tildacdn.com/tild3931-3838-4237-a262-386366333135/ChatGPT_Image_3__202.webp"
+    src="./assets/images/home/monitor-2.webp"
     alt=""
     draggable="false"
   >
 
   <img
     class="navmor-overlay navmor-overlay--3"
-    src="https://static.tildacdn.com/tild3033-6439-4166-b031-386630396235/ChatGPT_Image_3__202.webp"
+    src="./assets/images/home/monitor-3.webp"
     alt=""
     draggable="false"
   >
 
   <img
     class="navmor-overlay navmor-overlay--4"
-    src="https://static.tildacdn.com/tild6266-3966-4562-b039-333038303935/ChatGPT_Image_3__202.webp"
+    src="./assets/images/home/monitor-4.webp"
     alt=""
     draggable="false"
   >
@@ -104,7 +88,7 @@
     class="navmor-hotspot navmor-hotspot--1"
     type="button"
     data-monitor="1"
-    data-url="/about"
+    data-url="./about/"
     aria-label="Открыть раздел «Лор игры»"
     aria-pressed="false"
   ></button>
@@ -113,8 +97,8 @@
     class="navmor-hotspot navmor-hotspot--2"
     type="button"
     data-monitor="2"
-    data-url="/soundtrack"
-    aria-label="Открыть раздел «Что такое НавьМор»"
+    data-url="./soundtrack/"
+    aria-label="Открыть саундтрек"
     aria-pressed="false"
   ></button>
 
@@ -122,7 +106,7 @@
     class="navmor-hotspot navmor-hotspot--3"
     type="button"
     data-monitor="3"
-    data-url="https://navmor.ru/contacts"
+    data-url="./contacts/"
     aria-label="Открыть раздел «Контакты»"
     aria-pressed="false"
   ></button>
@@ -131,12 +115,12 @@
     class="navmor-hotspot navmor-hotspot--4"
     type="button"
     data-monitor="4"
-    data-url="/polden-game"
-    aria-label="Открыть раздел «Тестировать игру»"
+    data-url="./polden-game/"
+    aria-label="Открыть консоль излучателя"
     aria-pressed="false"
   ></button>
 
-</div>
+<a class="navmor-lab-node" href="./labbunker/" aria-label="Открыть ИИ-лабораторию"><span class="lab-node-light"></span><span class="lab-node-label">ЛАБОРАТОРИЯ_</span></a></div>
 
 
 <!-- =========================================
@@ -146,7 +130,7 @@
 <div class="navmor-mobile">
   <img
     class="navmor-mobile__image"
-    src="https://static.tildacdn.com/tild3065-6334-4539-b435-636363353363/back1.webp"
+    src="./assets/images/home/back1.webp"
     alt=""
     draggable="false"
   >
@@ -1545,7 +1529,7 @@
 
         if (hasHover) {
           if (url) {
-            window.location.href = url;
+            window.navmorNavigate(url);
           }
 
           return;
@@ -1570,10 +1554,10 @@
         }
 
         if (url) {
-          window.location.href = url;
+          window.navmorNavigate(url);
         }
       }
     );
   });
 })();
-</script>
+</script><div class="scene-caption scene-bottom"><span>НАВЬМОР // ИНТЕРАКТИВНАЯ СЦЕНА</span><a href="./labbunker/">Открыть лабораторию →</a></div></section><section class="site-card home-intro"><div><p class="site-kicker">ПОЛУКООПЕРАТИВНАЯ НАСТОЛЬНАЯ ИГРА / DARK BIO-TECH</p><h1>НавьМор</h1><p class="lede">Мир, в котором Сеть стала живой, а человек уже не может быть уверен, кем он остался. Собирайте фрагменты кода, выживайте вместе и решайте, чему доверять.</p><div class="action-row"><a class="button primary" href="https://t.me/navmor" target="_blank" rel="noopener noreferrer">Дневник разработки ↗</a><a class="button secondary" href="./labbunker/">Войти в лабораторию</a></div><p class="development-label"><span></span> Игра в разработке · настольная и будущая цифровая версии</p></div><aside class="home-aside"><p class="site-kicker">СИГНАЛ / 01</p><h2>Исследуйте мир</h2><p>Лор, саундтрек, контакты, излучатель и лаборатория скрыты в терминалах на сцене. Если терминал не нашли, воспользуйтесь меню.</p><a href="./about/">Открыть архив лора →</a></aside></section><section class="site-card features"><p class="site-kicker">ДОСТУПНЫЕ УЗЛЫ</p><h2>Что можно исследовать</h2><div class="lore-cards feature-grid"><a class="lore-card feature-card" href="./about/"><img src="./assets/images/lore/fresco.webp" alt="" loading="lazy"><div><p class="site-kicker">01 / АРХИВ</p><h3>Мир и герои</h3><p>Шесть авторских историй из мира Сети.</p><span>Открыть →</span></div></a><a class="lore-card feature-card" href="./labbunker/"><img src="./assets/images/brand/lab-core.webp" alt="" loading="lazy"><div><p class="site-kicker">02 / ЛАБОРАТОРИЯ</p><h3>Как создаётся игра</h3><p>Публичная карта бункера и ход разработки.</p><span>Открыть →</span></div></a><a class="lore-card feature-card" href="./polden-game/"><img src="./assets/images/lore/polden.webp" alt="" loading="lazy"><div><p class="site-kicker">03 / ТЕРМИНАЛ</p><h3>Консоль излучателя</h3><p>Интерактивная сцена во вселенной НавьМора.</p><span>Открыть →</span></div></a></div></section></main><footer class="site-footer"><div class="footer-inner"><div><b>NAV’MOR</b><p>Настольная игра в разработке</p><small>© НавьМор · Все права принадлежат владельцу</small></div><div class="footer-links"><a href="./about/">Лор</a><a href="./labbunker/">Лаборатория</a><a href="./contacts/">Контакты</a><a href="https://t.me/navmor" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></div></footer><script src="./embed-bridge.js"></script><script src="./module-bridge.js"></script></body></html>
