@@ -81,6 +81,7 @@ html.navmor-embedded{overflow-y:hidden!important;scrollbar-width:none}html.navmo
 .navmor-lab-node{position:absolute;left:48.64%;top:auto;bottom:-.3%;transform:translateX(-50%);width:13%;height:auto;min-width:0;min-height:0;aspect-ratio:768/633;z-index:25;border:0;background:transparent;box-shadow:none;display:block;cursor:pointer;isolation:isolate}
 .navmor-lab-node:hover,.navmor-lab-node:focus-visible{border:0;background:transparent;box-shadow:none;filter:drop-shadow(0 0 4px #a0bb7340)}
 .lab-vessel-raster{display:block;position:relative;width:100%;height:100%;overflow:visible;pointer-events:none}.lab-vessel-raster img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.lab-vessel-raster img{image-rendering:pixelated}
 .lab-vessel-fluid-glow{mask-image:radial-gradient(ellipse 20% 24% at 53% 59%,#000 26%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 20% 24% at 53% 59%,#000 26%,transparent 100%);filter:brightness(1.45) saturate(1.08);mix-blend-mode:screen;opacity:.19;animation:labFluidPulse 5.4s ease-in-out infinite}
 @keyframes labFluidPulse{0%,100%{opacity:.13}50%{opacity:.45}}
 /* Reveal the two textured shutter halves inside the aperture only. Original iris and surrounding rings stay unchanged. */
@@ -100,16 +101,17 @@ button,input,textarea,select{font-family:var(--navmor-font)}
 .navmor-ambient img{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;object-fit:contain}
 .ambient-fan{position:absolute;left:28.2%;top:8%;width:8.7%;aspect-ratio:1;transform:rotate(-9deg) scaleX(.91);filter:brightness(.7) saturate(.88) drop-shadow(0 3px 4px #000b);opacity:.91}
 .ambient-fan-aperture{position:absolute;inset:0;display:block;overflow:hidden;clip-path:ellipse(29.3% 29% at 50% 49%);background:radial-gradient(ellipse at 50% 49%,#120d09,#060504 58%)}
+.ambient-fan img,.ambient-hoses img,.ambient-hose-motion{image-rendering:pixelated}
 .ambient-fan-rotor{transform-origin:50% 49%;animation:navmorFanTurn 3.8s linear infinite}
 @keyframes navmorFanTurn{to{transform:rotate(360deg)}}
-.ambient-hoses{position:absolute;left:68%;top:-6.5%;width:11.5%;aspect-ratio:2/3;transform-origin:25% 7%;filter:brightness(.68) saturate(.82) drop-shadow(3px 5px 5px #000d);mask-image:linear-gradient(to bottom,#000 0 78%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0 78%,transparent 100%);animation:navmorHoseFlex 4.7s ease-in-out infinite}
-.ambient-hose-flow{filter:brightness(1.7) saturate(1.13);mix-blend-mode:screen;opacity:.34;mask-image:linear-gradient(to bottom,transparent 0,#000 50%,transparent 100%);mask-size:100% 30%;mask-repeat:no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 50%,transparent 100%);-webkit-mask-size:100% 30%;-webkit-mask-repeat:no-repeat;animation:navmorHoseFlow 4.7s ease-in-out infinite}
-@keyframes navmorHoseFlex{0%,100%{transform:rotate(-.3deg) scaleX(.991)}46%{transform:rotate(.45deg) scaleX(1.028)}65%{transform:rotate(.05deg) scaleX(1.007)}}
-@keyframes navmorHoseFlow{0%,12%{mask-position:0 -40%;-webkit-mask-position:0 -40%;opacity:0}27%{opacity:.42}68%{opacity:.34}90%,100%{mask-position:0 146%;-webkit-mask-position:0 146%;opacity:0}}
+.ambient-hoses{position:absolute;left:68%;top:-6.5%;width:11.5%;aspect-ratio:2/3;filter:brightness(.76) saturate(.87) drop-shadow(3px 5px 5px #000d);mask-image:linear-gradient(to bottom,#000 0 78%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0 78%,transparent 100%)}
+.ambient-hose-motion{position:absolute;left:-3.125%;top:0;width:106.25%;height:100%;display:none;pointer-events:none;image-rendering:pixelated}
+.ambient-hoses.is-flexing .ambient-hose-base{visibility:hidden}.ambient-hoses.is-flexing .ambient-hose-motion{display:block}
+
 .ambient-shadow{position:absolute;left:-42%;top:-25%;width:78%;height:82%;opacity:0;transform:translateX(0) skewX(-17deg);background:radial-gradient(ellipse 52% 32% at 58% 46%,#000d 0,#0009 32%,#0003 65%,transparent 100%),radial-gradient(ellipse 35% 20% at 36% 32%,#000d 0,#0005 50%,transparent 100%);filter:blur(8px);mix-blend-mode:multiply}
 .ambient-shadow.is-shadowing{animation:navmorPassingShadow 1.22s ease-in-out both}
 @keyframes navmorPassingShadow{0%{opacity:0;transform:translateX(0) skewX(-17deg)}24%{opacity:.38}46%{opacity:.86;transform:translateX(82%) skewX(8deg)}67%{opacity:.51}100%{opacity:0;transform:translateX(184%) skewX(16deg)}}
 .ambient-skull-eye{position:absolute;left:12.72%;top:93.05%;width:2.55%;height:4.7%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at 48% 51%,#ffe4a0 0 7%,#d99c44 13%,#9f4f1cbb 26%,#6e371766 43%,transparent 72%);mask-image:radial-gradient(ellipse 56% 49%,#000 0 58%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 56% 49%,#000 0 58%,transparent 100%);mix-blend-mode:screen;opacity:0}
 .ambient-skull-eye.is-glowing{animation:navmorSkullPulse 2.55s ease-in-out both}
 @keyframes navmorSkullPulse{0%,100%{opacity:0}16%{opacity:.18}30%{opacity:.83}48%{opacity:.22}65%{opacity:.72}84%{opacity:.15}}
-@media(prefers-reduced-motion:reduce){.ambient-fan-rotor,.ambient-hoses,.ambient-hose-flow,.ambient-shadow,.ambient-skull-eye{animation:none!important}.ambient-hose-flow,.ambient-shadow,.ambient-skull-eye{opacity:0!important}}
+@media(prefers-reduced-motion:reduce){.ambient-fan-rotor,.ambient-shadow,.ambient-skull-eye{animation:none!important}.ambient-shadow,.ambient-skull-eye{opacity:0!important}.ambient-hoses.is-flexing .ambient-hose-base{visibility:visible}.ambient-hoses.is-flexing .ambient-hose-motion{display:none}}
