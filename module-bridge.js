@@ -1,7 +1,7 @@
-/* Height messages of the existing user-owned audio archive and credits. */
+/* Height messages of the public, user-owned modules. */
 (()=>{
 'use strict';
-const known={'navmor-audio-height':'navmor-audio-frame','navmor-resources-height':'navmor-resources-frame'};
+const known={'navmor-audio-height':'navmor-audio-frame','navmor-resources-height':'navmor-resources-frame','navmor-bunker-height':'navmor-bunker-frame'};
 window.addEventListener('message',e=>{
  if(e.origin!=='https://morrrlo117.github.io'||!e.data||typeof e.data!=='object')return;
  const id=known[e.data.type];if(!id)return;
