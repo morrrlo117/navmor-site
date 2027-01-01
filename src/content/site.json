@@ -40,32 +40,32 @@
     {
       "route": "lore-shtopalshik",
       "title": "Штопальщик",
-      "status": "source-needed"
+      "status": "imported"
     },
     {
       "route": "lore-polden",
       "title": "Полдень",
-      "status": "source-needed"
+      "status": "imported"
     },
     {
       "route": "lore-extractor",
       "title": "Экстрактор",
-      "status": "source-needed"
+      "status": "imported"
     },
     {
       "route": "lore-integrator",
       "title": "Интегратор",
-      "status": "source-needed"
+      "status": "imported"
     },
     {
       "route": "lore-slomshik",
       "title": "Сломщик",
-      "status": "source-needed"
+      "status": "imported"
     },
     {
       "route": "lore-set-nav-navmor",
       "title": "Нейросеть «Навь»",
-      "status": "source-needed"
+      "status": "imported"
     }
   ]
 }

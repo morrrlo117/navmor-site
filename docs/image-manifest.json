@@ -1,0 +1,308 @@
+[
+  {
+    "file": "assets/images/home/back1.webp",
+    "originalUrl": "https://static.tildacdn.com/tild3065-6334-4539-b435-636363353363/back1.webp",
+    "originalSha256": "ce6246231274efa487ba9f6543fcf6b6525d2720faee9ef46639e53e1f5815dc",
+    "originalSize": 1197910,
+    "originalDimensions": [
+      1400,
+      650
+    ],
+    "publicSha256": "37211c927a46b47c9aad662ce83ac77f02c0c673505b63f05a2fb336be5490b8",
+    "publicSize": 303324,
+    "publicDimensions": [
+      1400,
+      650
+    ],
+    "optimized": true
+  },
+  {
+    "file": "assets/images/home/pupil.webp",
+    "originalUrl": "https://static.tildacdn.com/tild3335-3337-4131-a637-653264633966/pulp.webp",
+    "originalSha256": "6b5cb3716d8bcbeed7c695fcb888795259bcf2ccf12996efb433df29d99fb0a0",
+    "originalSize": 2580,
+    "originalDimensions": [
+      1400,
+      650
+    ],
+    "publicSha256": "6b5cb3716d8bcbeed7c695fcb888795259bcf2ccf12996efb433df29d99fb0a0",
+    "publicSize": 2580,
+    "publicDimensions": [
+      1400,
+      650
+    ],
+    "optimized": false
+  },
+  {
+    "file": "assets/images/home/monitor-1.webp",
+    "originalUrl": "https://static.tildacdn.com/tild3139-6162-4832-a234-616638383462/ChatGPT_Image_3__202.webp",
+    "originalSha256": "e0ca0f8dedbc640b2fc06ce407cb2af372bb5acb0d6fbd1208b8c7f562e12385",
+    "originalSize": 59040,
+    "originalDimensions": [
+      1400,
+      650
+    ],
+    "publicSha256": "e0ca0f8dedbc640b2fc06ce407cb2af372bb5acb0d6fbd1208b8c7f562e12385",
+    "publicSize": 59040,
+    "publicDimensions": [
+      1400,
+      650
+    ],
+    "optimized": false
+  },
+  {
+    "file": "assets/images/home/monitor-2.webp",
+    "originalUrl": "https://static.tildacdn.com/tild3931-3838-4237-a262-386366333135/ChatGPT_Image_3__202.webp",
+    "originalSha256": "93af2d54eeeff6b0a3886988655c4dd3a349fa16d92ad9d9bd3f577b99879bee",
+    "originalSize": 14974,
+    "originalDimensions": [
+      1400,
+      650
+    ],
+    "publicSha256": "93af2d54eeeff6b0a3886988655c4dd3a349fa16d92ad9d9bd3f577b99879bee",
+    "publicSize": 14974,
+    "publicDimensions": [
+      1400,
+      650
+    ],
+    "optimized": false
+  },
+  {
+    "file": "assets/images/home/monitor-3.webp",
+    "originalUrl": "https://static.tildacdn.com/tild3033-6439-4166-b031-386630396235/ChatGPT_Image_3__202.webp",
+    "originalSha256": "4aecd85daad508f246c6d95449349d6933a1db854451f1fae7592d93d137dec6",
+    "originalSize": 25750,
+    "originalDimensions": [
+      1400,
+      650
+    ],
+    "publicSha256": "4aecd85daad508f246c6d95449349d6933a1db854451f1fae7592d93d137dec6",
+    "publicSize": 25750,
+    "publicDimensions": [
+      1400,
+      650
+    ],
+    "optimized": false
+  },
+  {
+    "file": "assets/images/home/monitor-4.webp",
+    "originalUrl": "https://static.tildacdn.com/tild6266-3966-4562-b039-333038303935/ChatGPT_Image_3__202.webp",
+    "originalSha256": "04a91843f8f773ca2b49ff108c02104dfba55c0a21a0e8d7a548134f9d5a7020",
+    "originalSize": 26456,
+    "originalDimensions": [
+      1400,
+      650
+    ],
+    "publicSha256": "04a91843f8f773ca2b49ff108c02104dfba55c0a21a0e8d7a548134f9d5a7020",
+    "publicSize": 26456,
+    "publicDimensions": [
+      1400,
+      650
+    ],
+    "optimized": false
+  },
+  {
+    "file": "assets/images/lore/fresco.webp",
+    "originalUrl": "https://static.tildacdn.com/tild3838-6633-4364-a261-626435376136/image_161.webp",
+    "originalSha256": "8f666f01766c9460f69e0ef5eabc55aed9917f448ca0c63f77382b59eb55f1c6",
+    "originalSize": 1099258,
+    "originalDimensions": [
+      1400,
+      550
+    ],
+    "publicSha256": "023c53f67732ae2f8e91743b0de37aa1fce961115a7602bceb888f757818f4e4",
+    "publicSize": 269026,
+    "publicDimensions": [
+      1400,
+      550
+    ],
+    "optimized": true
+  },
+  {
+    "file": "assets/images/lore/extractor.webp",
+    "originalUrl": "https://static.tildacdn.com/tild3437-3733-4435-b863-653339633666/3a0cf3977f7c11f1b821.webp",
+    "originalSha256": "8e727c55c03b5776aba7086f3eccc3c235f8e24cd7ffd01e295467b122739899",
+    "originalSize": 2300518,
+    "originalDimensions": [
+      1600,
+      1199
+    ],
+    "publicSha256": "8de2e5056181f9c16b51c84efda28720cf106888585e5ab2dac1c3d514748f52",
+    "publicSize": 429246,
+    "publicDimensions": [
+      1440,
+      1079
+    ],
+    "optimized": true
+  },
+  {
+    "file": "assets/images/lore/slomshik.webp",
+    "originalUrl": "https://static.tildacdn.com/tild6133-6634-4761-b361-313163666338/__.webp",
+    "originalSha256": "e05c0ed678331e632457a3b626e3d771b798fedc458cf322c8d17c87c311e19d",
+    "originalSize": 2579792,
+    "originalDimensions": [
+      1656,
+      1096
+    ],
+    "publicSha256": "1e73c41594690011c95091fecf433fb90cb005fa53c8afa2de26fa409dd0b31d",
+    "publicSize": 412896,
+    "publicDimensions": [
+      1440,
+      953
+    ],
+    "optimized": true
+  },
+  {
+    "file": "assets/images/lore/polden.webp",
+    "originalUrl": "https://static.tildacdn.com/tild6131-6637-4139-a332-653765383236/__.webp",
+    "originalSha256": "26157f398be6e5696c5b4ead9d30df568197749b15927a9211e9c89c26dccfc5",
+    "originalSize": 256344,
+    "originalDimensions": [
+      1680,
+      1490
+    ],
+    "publicSha256": "26157f398be6e5696c5b4ead9d30df568197749b15927a9211e9c89c26dccfc5",
+    "publicSize": 256344,
+    "publicDimensions": [
+      1680,
+      1490
+    ],
+    "optimized": false
+  },
+  {
+    "file": "assets/images/lore/integrator.webp",
+    "originalUrl": "https://static.tildacdn.com/tild6535-3866-4265-b133-623736326135/image_162.webp",
+    "originalSha256": "45d70ddf1b4f1b93ebe59c002be43a8b0ffc0594569725b62f24b10357c7c8f5",
+    "originalSize": 2646776,
+    "originalDimensions": [
+      1515,
+      1515
+    ],
+    "publicSha256": "1426e34000943ca5ca3fc894d0824e7e15459864949096dfc47ea9760de0a303",
+    "publicSize": 431258,
+    "publicDimensions": [
+      1440,
+      1440
+    ],
+    "optimized": true
+  },
+  {
+    "file": "assets/images/lore/shtopalshik.webp",
+    "originalUrl": "https://static.tildacdn.com/tild3737-6633-4565-a138-653135383130/fe4bc48c7ca711f1b6b8.webp",
+    "originalSha256": "11c7ce1665c171fe931287f898ea0b1fb8301f09ce2b6454c6a1d6add7d48ce1",
+    "originalSize": 587094,
+    "originalDimensions": [
+      1680,
+      1680
+    ],
+    "publicSha256": "71da8caf3342f60c7be2c374ce837bc5bb00f279f2a6ce7ebe40cab55a2e9ad4",
+    "publicSize": 581116,
+    "publicDimensions": [
+      1440,
+      1440
+    ],
+    "optimized": true
+  },
+  {
+    "file": "assets/images/lore/network-token.webp",
+    "originalUrl": "https://static.tildacdn.com/tild6562-6361-4233-b964-326438313232/ChatGPT_Image_4__202.png",
+    "originalSha256": "8a33e94aa417344d88ff62942368ed73fb629a5a894b8a7fc033bcd330c0bdf6",
+    "originalSize": 2427974,
+    "originalDimensions": [
+      1024,
+      1024
+    ],
+    "publicSha256": "dfa4257f1756388cb4fdf44d43443d1408ec0d9e352ea11b2a021e1ae72808cc",
+    "publicSize": 485264,
+    "publicDimensions": [
+      1024,
+      1024
+    ],
+    "optimized": true
+  },
+  {
+    "file": "assets/images/lore/network-103.webp",
+    "originalUrl": "https://static.tildacdn.com/tild3563-3133-4161-a265-346433353032/image_103.png",
+    "originalSha256": "83160b7d42870a47364b122f74d14642484dd03087ea251c31d26110148c73d9",
+    "originalSize": 3104267,
+    "originalDimensions": [
+      1448,
+      1086
+    ],
+    "publicSha256": "e5163f98f27945a009dfbf2e158adce95c7a6fdcdb0f2da0a6fa91ec0d47ff47",
+    "publicSize": 430828,
+    "publicDimensions": [
+      1440,
+      1080
+    ],
+    "optimized": true
+  },
+  {
+    "file": "assets/images/lore/network-106.webp",
+    "originalUrl": "https://static.tildacdn.com/tild6435-6362-4838-a232-646239343234/image_106.png",
+    "originalSha256": "202c8de860affe6b005246a7761094d5bd956ff7c22fada09679d01df8fa9a50",
+    "originalSize": 636845,
+    "originalDimensions": [
+      1448,
+      1086
+    ],
+    "publicSha256": "2f52b2bb367225e4ab99504cee1df52c4363a07c9edfb2b597bbff076cc1140d",
+    "publicSize": 556128,
+    "publicDimensions": [
+      1440,
+      1080
+    ],
+    "optimized": true
+  },
+  {
+    "file": "assets/images/lore/network-107.webp",
+    "originalUrl": "https://static.tildacdn.com/tild3537-6437-4865-b463-366535333061/image_107.png",
+    "originalSha256": "25834434a3c535527eddc8faae0521253e4874ea1b7ef4a394811baad8221fff",
+    "originalSize": 3045416,
+    "originalDimensions": [
+      1448,
+      1086
+    ],
+    "publicSha256": "03fef9c457a933529e1eee156252865795dff40d53fffd33f3468dcef64cd8e3",
+    "publicSize": 430670,
+    "publicDimensions": [
+      1440,
+      1080
+    ],
+    "optimized": true
+  },
+  {
+    "file": "assets/images/lore/network-integration.webp",
+    "originalUrl": "https://static.tildacdn.com/tild6130-3030-4437-b739-643135326561/jnytw6sa.webp",
+    "originalSha256": "960383a7c63747b359f545c375159e0efe65d4ba8c6cdf377b1ee6ea41862517",
+    "originalSize": 114250,
+    "originalDimensions": [
+      700,
+      700
+    ],
+    "publicSha256": "960383a7c63747b359f545c375159e0efe65d4ba8c6cdf377b1ee6ea41862517",
+    "publicSize": 114250,
+    "publicDimensions": [
+      700,
+      700
+    ],
+    "optimized": false
+  },
+  {
+    "file": "assets/images/lore/network-orbit.webp",
+    "originalUrl": "https://static.tildacdn.com/tild6563-6635-4239-a630-633939663933/gn2soh2f.webp",
+    "originalSha256": "13083d2dc70e6d954f46dae7c77b00c85dca0aaa9e132bf51c532ed2cecc220b",
+    "originalSize": 35464,
+    "originalDimensions": [
+      700,
+      394
+    ],
+    "publicSha256": "13083d2dc70e6d954f46dae7c77b00c85dca0aaa9e132bf51c532ed2cecc220b",
+    "publicSize": 35464,
+    "publicDimensions": [
+      700,
+      394
+    ],
+    "optimized": false
+  }
+]

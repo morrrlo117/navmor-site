@@ -1,0 +1,11 @@
+/* Height messages of the existing user-owned audio archive and credits. */
+(()=>{
+'use strict';
+const known={'navmor-audio-height':'navmor-audio-frame','navmor-resources-height':'navmor-resources-frame'};
+window.addEventListener('message',e=>{
+ if(e.origin!=='https://morrrlo117.github.io'||!e.data||typeof e.data!=='object')return;
+ const id=known[e.data.type];if(!id)return;
+ const frame=document.getElementById(id);if(!frame||e.source!==frame.contentWindow)return;
+ const h=Number(e.data.height);if(Number.isFinite(h)&&h>=200&&h<=25000)frame.style.height=Math.ceil(h)+'px';
+});
+})();
