@@ -1,4 +1,5 @@
-<!-- NAVMOR Tilda shell, intended for a single T123 block. Preview only until verified. -->
+<!-- NAVMOR Tilda shell for one T123 block. Height and outer navigation verified on /site-test. -->
+<style>html, body { background: #100e0b !important; }</style>
 <div id="navmor-pages-shell">
   <iframe id="navmor-pages-frame" title="НавьМор" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="display:block;width:100%;height:100vh;height:100dvh;border:0;background:#100f0d"></iframe>
 </div>
@@ -9,7 +10,7 @@ const frame=document.getElementById('navmor-pages-frame');
 const base='https://morrrlo117.github.io/navmor-site/';
 const origin=new URL(base).origin;
 const pathname=location.pathname.replace(/\/$/,'')||'/';
-const route=pathname==='/'?'':pathname.slice(1);
+const route=pathname==='/site-test'?'contacts':pathname==='/'?'':pathname.slice(1);
 if(route&&!/^[a-z0-9][a-z0-9-]{0,80}$/.test(route))return;
 frame.src=base+(route?route+'/':'');
 window.addEventListener('message',e=>{
