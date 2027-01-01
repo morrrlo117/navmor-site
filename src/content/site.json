@@ -1,0 +1,71 @@
+{
+  "title": "НавьМор",
+  "domain": "https://navmor.ru/",
+  "links": {
+    "telegram": "https://t.me/navmor",
+    "instagram": "https://www.instagram.com/navmorgame/",
+    "threads": "https://www.threads.com/@navmorgame",
+    "developer": "https://t.me/ottenokstenok",
+    "bunker": "https://morrrlo117.github.io/navmor-bunker/",
+    "soundtrack": "https://morrrlo117.github.io/navmor-audio/",
+    "emitter": "https://morrrlo117.github.io/polden-scene/"
+  },
+  "navigation": [
+    {
+      "route": "",
+      "title": "Главная"
+    },
+    {
+      "route": "about",
+      "title": "Лор"
+    },
+    {
+      "route": "soundtrack",
+      "title": "Саундтрек"
+    },
+    {
+      "route": "polden-game",
+      "title": "Излучатель"
+    },
+    {
+      "route": "labbunker",
+      "title": "Лаборатория"
+    },
+    {
+      "route": "contacts",
+      "title": "Контакты"
+    }
+  ],
+  "lore": [
+    {
+      "route": "lore-shtopalshik",
+      "title": "Штопальщик",
+      "status": "source-needed"
+    },
+    {
+      "route": "lore-polden",
+      "title": "Полдень",
+      "status": "source-needed"
+    },
+    {
+      "route": "lore-extractor",
+      "title": "Экстрактор",
+      "status": "source-needed"
+    },
+    {
+      "route": "lore-integrator",
+      "title": "Интегратор",
+      "status": "source-needed"
+    },
+    {
+      "route": "lore-slomshik",
+      "title": "Сломщик",
+      "status": "source-needed"
+    },
+    {
+      "route": "lore-set-nav-navmor",
+      "title": "Нейросеть «Навь»",
+      "status": "source-needed"
+    }
+  ]
+}

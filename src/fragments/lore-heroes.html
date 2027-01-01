@@ -1,0 +1,675 @@
+<style>
+  /* =========================================================
+     НАВЬМОР — ФРЕСКА ГЕРОЕВ
+     Исходное изображение: 1400 × 550
+     ========================================================= */
+
+  #navmor-lore-heroes,
+  #navmor-lore-heroes * {
+    box-sizing: border-box;
+  }
+
+  /*
+    Родительский HTML-элемент Zero Block.
+
+    Никаких 100vw, смещений и трансформаций.
+    Элемент занимает ширину артборда Tilda.
+  */
+
+  .tn-elem:has(#navmor-lore-heroes) {
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  .tn-atom:has(#navmor-lore-heroes) {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+
+    overflow: visible !important;
+  }
+
+  /* =========================================================
+     ОСНОВНОЙ КОНТЕЙНЕР
+     ========================================================= */
+
+  #navmor-lore-heroes {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    aspect-ratio: 1400 / 550;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #070604;
+    line-height: 0;
+  }
+
+  /* =========================================================
+     ИЗОБРАЖЕНИЕ
+     ========================================================= */
+
+  #navmor-lore-heroes .navmor-lore-image {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    /*
+      contain гарантирует, что изображение видно целиком.
+      При совпадении пропорций пустых полей не будет.
+    */
+
+    object-fit: contain;
+    object-position: center center;
+
+    user-select: none;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+
+  /* =========================================================
+     ЗАТЕМНЕНИЕ ИЗОБРАЖЕНИЯ
+     ========================================================= */
+
+  #navmor-lore-heroes::before {
+    content: "";
+
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(4, 3, 2, 0.44) 0%,
+        rgba(4, 3, 2, 0.12) 17%,
+        transparent 34%
+      );
+
+    pointer-events: none;
+  }
+
+  #navmor-lore-heroes::after {
+    content: "";
+
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+
+    background:
+      linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.12) 0%,
+        transparent 8%,
+        transparent 92%,
+        rgba(0, 0, 0, 0.12) 100%
+      );
+
+    pointer-events: none;
+  }
+
+
+/* =========================================================
+   ИМЯ ГЕРОЯ
+   ========================================================= */
+
+#navmor-lore-heroes .navmor-hero-terminal {
+  position: absolute;
+  z-index: 30;
+
+  top: 16%;
+  left: 54%;
+
+  transform: translateX(-50%);
+
+  min-width: 480px;
+  min-height: 1.5em;
+
+  margin: 0;
+  padding: 8px 18px;
+
+  font-family:
+    "Courier New",
+    Courier,
+    monospace;
+
+  font-size: clamp(17px, 1.75vw, 32px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.17em;
+
+  color: rgba(231, 197, 135, 0.97);
+
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+
+  text-shadow:
+    0 0 4px rgba(236, 186, 102, 0.92),
+    0 0 12px rgba(189, 120, 48, 0.6),
+    0 0 25px rgba(114, 67, 27, 0.35);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease;
+
+  pointer-events: none;
+}
+
+/*
+  Это обязательное правило.
+  JavaScript добавляет класс is-visible при наведении.
+*/
+
+#navmor-lore-heroes .navmor-hero-terminal.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#navmor-lore-heroes .navmor-hero-name {
+  display: inline;
+  color: inherit;
+}
+
+#navmor-lore-heroes .navmor-terminal-cursor {
+  display: inline-block;
+
+  margin-left: 0.06em;
+
+  color: inherit;
+
+  animation:
+    navmor-cursor-blink 760ms steps(1, end) infinite;
+}
+
+@keyframes navmor-cursor-blink {
+  0%,
+  46% {
+    opacity: 1;
+  }
+
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+
+  /* =========================================================
+     КЛИКАБЕЛЬНЫЕ ОБЛАСТИ
+     ========================================================= */
+
+  #navmor-lore-heroes .navmor-hero-zone {
+    position: absolute;
+    z-index: 20;
+
+    display: block;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: 0;
+    outline: none;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /*
+    Положение зон.
+
+    left   — расстояние от левого края;
+    top    — расстояние от верхнего края;
+    width  — ширина;
+    height — высота.
+  */
+
+  /* 1. Штопальщик */
+
+  #navmor-lore-heroes .zone-shtopalshchik {
+    left: 5%;
+    top: 32%;
+    width: 25%;
+    height: 64%;
+  }
+
+  /* 2. Полдень */
+
+  #navmor-lore-heroes .zone-polden {
+    left: 20%;
+    top: 23%;
+    width: 28%;
+    height: 73%;
+  }
+
+  /* 3. Экстрактор */
+
+  #navmor-lore-heroes .zone-extractor {
+    left: 45%;
+    top: 34%;
+    width: 15%;
+    height: 62%;
+  }
+
+  /* 4. Интегратор */
+
+  #navmor-lore-heroes .zone-integrator {
+    left: 59%;
+    top: 26%;
+    width: 17%;
+    height: 70%;
+  }
+
+  /* 5. Сломщик */
+
+  #navmor-lore-heroes .zone-slomshchik {
+    left: 76%;
+    top: 38%;
+    width: 19%;
+    height: 58%;
+  }
+
+  /* =========================================================
+     ПОДСВЕТКА ПРИ НАВЕДЕНИИ
+     ========================================================= */
+
+  #navmor-lore-heroes .navmor-hero-zone::after {
+    content: "";
+
+    position: absolute;
+    inset: -2%;
+
+    border: 1px solid transparent;
+
+    background:
+      radial-gradient(
+        ellipse at center,
+        rgba(211, 159, 89, 0.1) 0%,
+        rgba(150, 94, 41, 0.04) 43%,
+        transparent 72%
+      );
+
+    opacity: 0;
+
+    transition:
+      opacity 260ms ease,
+      border-color 260ms ease;
+
+    pointer-events: none;
+  }
+
+  #navmor-lore-heroes .navmor-hero-zone:hover::after,
+  #navmor-lore-heroes .navmor-hero-zone:focus-visible::after {
+    opacity: 1;
+  }
+
+  #navmor-lore-heroes .navmor-hero-zone:focus-visible::after {
+    border-color: rgba(223, 181, 112, 0.55);
+  }
+
+  /* =========================================================
+     РЕЖИМ ПРОВЕРКИ ОБЛАСТЕЙ
+     ========================================================= */
+
+  #navmor-lore-heroes.debug-zones .navmor-hero-zone {
+    background: rgba(190, 68, 36, 0.2);
+    border: 1px solid rgba(255, 197, 118, 0.85);
+  }
+
+  #navmor-lore-heroes.debug-zones .navmor-hero-zone::before {
+    content: attr(data-hero);
+
+    position: absolute;
+
+    top: 8px;
+    left: 8px;
+
+    padding: 4px 7px;
+
+    font-family:
+      "Courier New",
+      Courier,
+      monospace;
+
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+
+    color: #fff1d4;
+    background: rgba(20, 10, 4, 0.86);
+
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     СИСТЕМНАЯ НАСТРОЙКА УМЕНЬШЕНИЯ АНИМАЦИИ
+     ========================================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+    #navmor-lore-heroes .navmor-terminal-cursor {
+      animation: none;
+    }
+
+    #navmor-lore-heroes .navmor-hero-terminal,
+    #navmor-lore-heroes .navmor-hero-zone::after {
+      transition: none;
+    }
+  }
+</style>
+
+
+<section
+  id="navmor-lore-heroes"
+  aria-label="Герои НавьМор"
+>
+  <img
+    class="navmor-lore-image"
+    src="https://static.tildacdn.com/tild3838-6633-4364-a261-626435376136/image_161.webp"
+    width="1400"
+    height="550"
+    alt="Пять героев НавьМор перед огромным Узлом Сети"
+    draggable="false"
+    fetchpriority="high"
+    decoding="async"
+  >
+
+
+  <!-- Имя героя -->
+
+  <div
+    class="navmor-hero-terminal"
+    aria-hidden="true"
+  >
+    <span
+      id="navmor-hero-name"
+      class="navmor-hero-name"
+    ></span><span class="navmor-terminal-cursor">_</span>
+  </div>
+
+
+  <!-- Штопальщик -->
+
+  <a
+    class="navmor-hero-zone zone-shtopalshchik"
+    href="/lore-shtopalshik"
+    data-hero="ШТОПАЛЬЩИК"
+    aria-label="Открыть историю Штопальщика"
+  ></a>
+
+
+  <!-- Полдень -->
+
+  <a
+    class="navmor-hero-zone zone-polden"
+    href="/lore-polden"
+    data-hero="ПОЛДЕНЬ"
+    aria-label="Открыть историю Полдня"
+  ></a>
+
+
+  <!-- Экстрактор -->
+
+  <a
+    class="navmor-hero-zone zone-extractor"
+    href="/lore-extractor"
+    data-hero="ЭКСТРАКТОР"
+    aria-label="Открыть историю Экстрактора"
+  ></a>
+
+
+  <!-- Интегратор -->
+
+  <a
+    class="navmor-hero-zone zone-integrator"
+    href="/lore-integrator"
+    data-hero="ИНТЕГРАТОР"
+    aria-label="Открыть историю Интегратора"
+  ></a>
+
+
+  <!-- Сломщик -->
+
+  <a
+    class="navmor-hero-zone zone-slomshchik"
+    href="/lore-slomshik"
+    data-hero="СЛОМЩИК"
+    aria-label="Открыть историю Сломщика"
+  ></a>
+</section>
+
+
+<script>
+  (function () {
+    "use strict";
+
+    function initNavmorLoreHeroes() {
+      const section =
+        document.getElementById("navmor-lore-heroes");
+
+      if (!section) {
+        return;
+      }
+
+      if (section.dataset.navmorInitialized === "true") {
+        return;
+      }
+
+      section.dataset.navmorInitialized = "true";
+
+      const nameElement =
+        section.querySelector("#navmor-hero-name");
+
+      const terminal =
+        section.querySelector(".navmor-hero-terminal");
+
+      const zones = Array.from(
+        section.querySelectorAll(".navmor-hero-zone")
+      );
+
+      if (!nameElement || !terminal || zones.length === 0) {
+        return;
+      }
+
+      /* Скорость эффекта */
+
+      const TYPE_DELAY = 58;
+      const ERASE_DELAY = 27;
+      const CLEAR_DELAY = 90;
+
+      let currentHeroName = "";
+      let animationVersion = 0;
+      let clearTimer = null;
+
+      function wait(milliseconds) {
+        return new Promise(function (resolve) {
+          window.setTimeout(resolve, milliseconds);
+        });
+      }
+
+      function cancelClearTimer() {
+        if (clearTimer !== null) {
+          window.clearTimeout(clearTimer);
+          clearTimer = null;
+        }
+      }
+
+      async function eraseCurrentText(version) {
+        while (nameElement.textContent.length > 0) {
+          if (version !== animationVersion) {
+            return false;
+          }
+
+          nameElement.textContent =
+            nameElement.textContent.slice(0, -1);
+
+          await wait(ERASE_DELAY);
+        }
+
+        return true;
+      }
+
+      async function typeNewText(text, version) {
+        terminal.classList.add("is-visible");
+
+        for (
+          let index = 0;
+          index < text.length;
+          index += 1
+        ) {
+          if (version !== animationVersion) {
+            return false;
+          }
+
+          nameElement.textContent += text[index];
+
+          await wait(TYPE_DELAY);
+        }
+
+        return true;
+      }
+
+      async function showHeroName(heroName) {
+        cancelClearTimer();
+
+        if (
+          heroName === currentHeroName &&
+          nameElement.textContent === heroName
+        ) {
+          terminal.classList.add("is-visible");
+          return;
+        }
+
+        currentHeroName = heroName;
+
+        const version = ++animationVersion;
+
+        terminal.classList.add("is-visible");
+
+        const erased =
+          await eraseCurrentText(version);
+
+        if (
+          !erased ||
+          version !== animationVersion
+        ) {
+          return;
+        }
+
+        await typeNewText(heroName, version);
+      }
+
+      async function clearHeroName() {
+        currentHeroName = "";
+
+        const version = ++animationVersion;
+
+        const erased =
+          await eraseCurrentText(version);
+
+        if (
+          !erased ||
+          version !== animationVersion
+        ) {
+          return;
+        }
+
+        terminal.classList.remove("is-visible");
+      }
+
+      function scheduleClear() {
+        cancelClearTimer();
+
+        clearTimer = window.setTimeout(
+          clearHeroName,
+          CLEAR_DELAY
+        );
+      }
+
+      zones.forEach(function (zone) {
+        const heroName =
+          zone.getAttribute("data-hero") || "";
+
+        zone.addEventListener(
+          "mouseenter",
+          function () {
+            showHeroName(heroName);
+          }
+        );
+
+        zone.addEventListener(
+          "focus",
+          function () {
+            showHeroName(heroName);
+          }
+        );
+      });
+
+      section.addEventListener(
+        "mouseleave",
+        scheduleClear
+      );
+
+      section.addEventListener(
+        "mouseenter",
+        cancelClearTimer
+      );
+
+      section.addEventListener(
+        "focusout",
+        function (event) {
+          const nextElement = event.relatedTarget;
+
+          if (
+            !nextElement ||
+            !section.contains(nextElement)
+          ) {
+            scheduleClear();
+          }
+        }
+      );
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener(
+        "DOMContentLoaded",
+        initNavmorLoreHeroes,
+        { once: true }
+      );
+    } else {
+      initNavmorLoreHeroes();
+    }
+  })();
+</script>

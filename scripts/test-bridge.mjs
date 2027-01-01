@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';import vm from 'node:vm';import assert from 'node:assert/strict';
+const bridge=await fs.readFile(new URL('../src/components/embed-bridge.js',import.meta.url),'utf8');
+const shell=await fs.readFile(new URL('../src/components/tilda-shell.html',import.meta.url),'utf8');
+const code=shell.match(/<script>([\s\S]+)<\/script>/)[1];
+const posts=[],assigns=[],callbacks={};const location={href:'https://morrrlo117.github.io/navmor-site/about/',assign:v=>assigns.push(String(v)),origin:'https://morrrlo117.github.io'};
+const parent={postMessage:(v,o)=>posts.push({v,o})};
+const d={referrer:'https://navmor.ru/about',querySelector:s=>({content:s.includes('base')?'../':'["","about","contacts"]'}),body:{getBoundingClientRect:()=>({height:912})},addEventListener:(k,fn)=>callbacks[k]=fn};
+const win={parent,addEventListener:(k,fn)=>callbacks[k]=fn};
+vm.runInNewContext(bridge,{window:win,document:d,location,URL,ResizeObserver:class{observe(){}},JSON,Set,Math});
+assert.equal(posts[0].v.height,912);win.navmorNavigate('../contacts/');assert.equal(posts.at(-1).v.path,'/contacts');assert.equal(posts.at(-1).o,'https://navmor.ru');const n=posts.length;win.navmorNavigate('https://example.net');win.navmorNavigate('../unknown/');assert.equal(posts.length,n);assert.equal(assigns.length,0);
+const sources={};const frame={style:{},contentWindow:{}};const loc={pathname:'/contacts/',assign:p=>assigns.push(p)};
+vm.runInNewContext(code,{document:{getElementById:()=>frame},window:{addEventListener:(k,f)=>sources[k]=f},location:loc,URL,Number});
+assert.equal(frame.src,'https://morrrlo117.github.io/navmor-site/contacts/');const f=sources.message;
+f({origin:'https://evil.example',source:frame.contentWindow,data:{type:'navmor:navigate',path:'/about'}});f({origin:'https://morrrlo117.github.io',source:{},data:{type:'navmor:navigate',path:'/about'}});assert.equal(assigns.length,0);
+const good={origin:'https://morrrlo117.github.io',source:frame.contentWindow};
+f({...good,data:{type:'navmor:navigate',path:'//evil.example'}});assert.equal(assigns.length,0);f({...good,data:{type:'navmor:navigate',path:'/about'}});assert.deepEqual(assigns,['/about']);f({...good,data:{type:'navmor:height',height:912}});assert.equal(frame.style.height,'912px');f({...good,data:{type:'navmor:height',height:1e9}});assert.equal(frame.style.height,'912px');console.log('PASS: embedded route and height restricted; spoofed origins/sources, offsite redirects, unknown routes, excessive heights denied.');
