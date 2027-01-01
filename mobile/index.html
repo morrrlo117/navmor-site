@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#110f0d"><meta name="navmor-pages-base" content="../"><meta name="navmor-routes" content="[&quot;&quot;,&quot;about&quot;,&quot;soundtrack&quot;,&quot;polden-game&quot;,&quot;labbunker&quot;,&quot;contacts&quot;,&quot;mobile&quot;,&quot;lore-shtopalshik&quot;,&quot;lore-polden&quot;,&quot;lore-extractor&quot;,&quot;lore-integrator&quot;,&quot;lore-slomshik&quot;,&quot;lore-set-nav-navmor&quot;]"><title>НавьМор | НавьМор — тестовая сборка</title><link rel="icon" href="../assets/images/brand/emblem.jpg"><link rel="stylesheet" href="../site.css?v=home-raster1"></head><body><a class="skip-link" href="#main-content">К содержанию</a><header class="site-header"><a class="brand-lockup" href="../" aria-label="НавьМор — главная"><img src="../assets/images/brand/emblem.jpg" width="48" height="48" alt=""><span><b>NAV’MOR</b><small>НАВЬМОР / ПРОЕКТ</small></span></a><nav class="site-nav" aria-label="Разделы сайта"><a href="../" aria-current="page">Главная</a><a href="../about/">Лор</a><a href="../soundtrack/">Саундтрек</a><a href="../polden-game/">Излучатель</a><a href="../labbunker/">Лаборатория</a><a href="../contacts/">Контакты</a></nav><a class="header-cta" href="https://t.me/navmor" target="_blank" rel="noopener noreferrer">Дневник ↗</a></header><main id="main-content"><section class="scene-shell" aria-label="Интерактивные терминалы"><div class="scene-caption"><span><i></i> СЕТЬ / ВХОДНОЙ УЗЕЛ</span><span class="desktop-hint">Найдите пять терминалов на сцене</span><span class="mobile-hint">Выберите узел ниже</span></div><!-- =========================================
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#110f0d"><meta name="navmor-pages-base" content="../"><meta name="navmor-routes" content="[&quot;&quot;,&quot;about&quot;,&quot;soundtrack&quot;,&quot;polden-game&quot;,&quot;labbunker&quot;,&quot;contacts&quot;,&quot;mobile&quot;,&quot;lore-shtopalshik&quot;,&quot;lore-polden&quot;,&quot;lore-extractor&quot;,&quot;lore-integrator&quot;,&quot;lore-slomshik&quot;,&quot;lore-set-nav-navmor&quot;]"><title>НавьМор | НавьМор — тестовая сборка</title><link rel="icon" href="../assets/images/brand/emblem.jpg"><link rel="stylesheet" href="../site.css?v=home-label2"></head><body><a class="skip-link" href="#main-content">К содержанию</a><header class="site-header"><a class="brand-lockup" href="../" aria-label="НавьМор — главная"><img src="../assets/images/brand/emblem.jpg" width="48" height="48" alt=""><span><b>NAV’MOR</b><small>НАВЬМОР / ПРОЕКТ</small></span></a><nav class="site-nav" aria-label="Разделы сайта"><a href="../" aria-current="page">Главная</a><a href="../about/">Лор</a><a href="../soundtrack/">Саундтрек</a><a href="../polden-game/">Излучатель</a><a href="../labbunker/">Лаборатория</a><a href="../contacts/">Контакты</a></nav><a class="header-cta" href="https://t.me/navmor" target="_blank" rel="noopener noreferrer">Дневник ↗</a></header><main id="main-content"><section class="scene-shell" aria-label="Интерактивные терминалы"><div class="scene-caption"><span><i></i> СЕТЬ / ВХОДНОЙ УЗЕЛ</span><span class="desktop-hint">Найдите пять терминалов на сцене</span><span class="mobile-hint">Выберите узел ниже</span></div><!-- =========================================
      ИНТЕРАКТИВНАЯ ВЕРСИЯ
      ДЕСКТОП И ПЛАНШЕТ
 ========================================= -->
@@ -126,7 +126,7 @@
 </span>
 <a class="navmor-lab-node" href="../labbunker/" aria-label="Открыть ИИ-лабораторию">
   <span class="lab-vessel lab-vessel-raster" aria-hidden="true"><img class="lab-vessel-base" src="../assets/images/home/lab-vessel-raster-v1.webp" alt="" draggable="false" width="768" height="633"><img class="lab-vessel-fluid-glow" src="../assets/images/home/lab-vessel-raster-v1.webp" alt="" draggable="false" width="768" height="633"></span>
-  <span class="lab-node-label">ЛАБОРАТОРИЯ_</span>
+  <span class="navmor-menu-label lab-node-label" data-label="ЛАБОРАТОРИЯ" aria-hidden="true"></span>
 </a>
 </div>
 
@@ -1135,6 +1135,51 @@
   /* =========================================
      ОСНОВНАЯ ЛОГИКА МОНИТОРОВ
   ========================================= */
+
+  // The flask is a direct link, but its label uses the same terminal cadence.
+  const labNode = eye.querySelector('.navmor-lab-node');
+  const labLabel = eye.querySelector('.lab-node-label');
+  if (labNode && labLabel) {
+    const text = labLabel.dataset.label || '';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer = null, over = false, focused = false;
+    function clearLabelTimer() {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = null;
+    }
+    function typeLabel() {
+      timer = null;
+      if (!over && !focused) return;
+      labLabel.textContent = text.slice(0, labLabel.textContent.length + 1);
+      if (labLabel.textContent.length < text.length) timer = window.setTimeout(typeLabel, typingSpeed);
+    }
+    function eraseLabel() {
+      timer = null;
+      if (over || focused) return;
+      labLabel.textContent = labLabel.textContent.slice(0, -1);
+      if (labLabel.textContent.length) timer = window.setTimeout(eraseLabel, erasingSpeed);
+      else labLabel.classList.remove('is-visible');
+    }
+    function showLabel() {
+      clearLabelTimer();
+      labLabel.classList.add('is-visible');
+      if (reducedMotion.matches) labLabel.textContent = text;
+      else if (labLabel.textContent.length < text.length) timer = window.setTimeout(typeLabel, typingStartDelay);
+    }
+    function hideLabel() {
+      if (over || focused) return;
+      clearLabelTimer();
+      if (reducedMotion.matches || !labLabel.textContent.length) {
+        labLabel.textContent = '';
+        labLabel.classList.remove('is-visible');
+      } else timer = window.setTimeout(eraseLabel, turnOffDelay + erasingStartDelay);
+    }
+    labNode.addEventListener('mouseenter', function () { over = true; showLabel(); });
+    labNode.addEventListener('mouseleave', function () { over = false; hideLabel(); });
+    labNode.addEventListener('focus', function () { focused = true; showLabel(); });
+    labNode.addEventListener('blur', function () { focused = false; hideLabel(); });
+    labNode.addEventListener('pointerdown', stopAutomaticHints, { passive: true });
+  }
 
   hotspots.forEach(function (hotspot) {
     const monitorId =
