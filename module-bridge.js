@@ -8,4 +8,6 @@ window.addEventListener('message',e=>{
  const frame=document.getElementById(id);if(!frame||e.source!==frame.contentWindow)return;
  const h=Number(e.data.height),min=id==='navmor-resources-frame'?72:200;if(Number.isFinite(h)&&h>=min&&h<=25000)frame.style.height=Math.ceil(h)+'px';
 });
+const bunker=document.getElementById('navmor-bunker-frame');
+if(bunker){const request=()=>bunker.contentWindow?.postMessage?.({type:'navmor-bunker-height-request'},'https://morrrlo117.github.io');bunker.addEventListener?.('load',request);request()}
 })();
