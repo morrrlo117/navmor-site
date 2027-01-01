@@ -424,15 +424,7 @@
 
     color: #d8a866;
 
-    font-family:
-      ui-monospace,
-      SFMono-Regular,
-      Menlo,
-      Monaco,
-      Consolas,
-      "Liberation Mono",
-      "Courier New",
-      monospace;
+    font-family: var(--navmor-font);
 
     font-size: clamp(40px, 1.8vw, 200px);
     font-weight: 700;
@@ -1149,6 +1141,28 @@
   /* =========================================
      ОСНОВНАЯ ЛОГИКА МОНИТОРОВ
   ========================================= */
+
+  // Rare environmental events are independent of navigation and all game data.
+  const ambient = eye.querySelector('.navmor-ambient');
+  if (ambient && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    function scheduleAmbient(selector, className, low, high, duration) {
+      const target = ambient.querySelector(selector);
+      if (!target) return;
+      function next() {
+        const delay = low + Math.random() * (high - low);
+        window.setTimeout(function () {
+          if (!document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            target.classList.add(className);
+            window.setTimeout(function () { target.classList.remove(className); }, duration);
+          }
+          next();
+        }, delay);
+      }
+      next();
+    }
+    scheduleAmbient('.ambient-shadow', 'is-shadowing', 19000, 33000, 1300);
+    scheduleAmbient('.ambient-skull-eye', 'is-glowing', 15000, 20000, 2600);
+  }
 
   // The flask is a direct link, but its label uses the same terminal cadence.
   const labNode = eye.querySelector('.navmor-lab-node');
