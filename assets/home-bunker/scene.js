@@ -1,3 +1,4 @@
+import {galleryFrames,mountGallery} from './gallery.js?v=1';
 import {W,H,config as C} from './scene-config.js?v=10';
 import {planeTransform,insidePolygon,fanPoint} from './projection.js?v=10';
 const $=s=>document.querySelector(s), canvas=$('#world'),ctx=canvas.getContext('2d',{alpha:false}), scene=$('#scene');
@@ -39,27 +40,7 @@ const act=id=>{state.active=id;document.querySelectorAll('[data-node]').forEach(
 document.querySelectorAll('[data-node]').forEach(a=>{let id=a.dataset.node;if(a.classList.contains('node')){const [x,y,w,h]=C[id].hit;Object.assign(a.style,{left:x/W*100+'%',top:y/H*100+'%',width:w/W*100+'%',height:h/H*100+'%'});a.addEventListener('click',e=>{if(id!=='gallery'&&matchMedia('(pointer:coarse)').matches&&state.previewTouch!==id){e.preventDefault();state.previewTouch=id;act(id)}})}
  a.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')act(id)});a.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&state.active===id)act(null)});a.addEventListener('focus',()=>act(id));a.addEventListener('blur',()=>{if(state.active===id)act(null)});
 });
-const galleryDialog=$('#gallery'),galleryImage=$('#gallery-image'),galleryCaption=$('#gallery-caption'),galleryCount=$('#gallery-count'),galleryThumbs=$('#gallery-thumbs');
-const galleryFrames=[
- {src:'assets/gallery/frame-1.webp',caption:'Пустошь'},
- {src:'assets/gallery/frame-2.webp',caption:'Заброшенный узел'},
- {src:'assets/gallery/frame-3.webp',caption:'Создание Сети'},
- {src:'assets/gallery/frame-4.webp',caption:'Герой в броне'}
-];
-let galleryIndex=0,returnFocus=null;
-function setGallery(index){
- galleryIndex=(index+galleryFrames.length)%galleryFrames.length;
- const f=galleryFrames[galleryIndex];galleryImage.src=assetUrl(f.src);galleryImage.alt=f.caption;galleryCaption.textContent=f.caption;
- galleryCount.textContent=String(galleryIndex+1).padStart(2,'0')+' / '+String(galleryFrames.length).padStart(2,'0');
- galleryThumbs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===galleryIndex)));
-}
-galleryFrames.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',f.caption);const im=document.createElement('img');im.src=assetUrl(f.src);im.alt='';b.append(im);b.addEventListener('click',()=>setGallery(i));galleryThumbs.append(b)});
-function openGallery(e){returnFocus=e.currentTarget;setGallery(state.galleryShown);act(null);galleryDialog.showModal();$('#gallery-close').focus()}
-document.querySelectorAll('[data-node="gallery"]').forEach(b=>b.addEventListener('click',openGallery));
-$('#gallery-close').addEventListener('click',()=>galleryDialog.close());$('#gallery-prev').addEventListener('click',()=>setGallery(galleryIndex-1));$('#gallery-next').addEventListener('click',()=>setGallery(galleryIndex+1));
-galleryDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();setGallery(galleryIndex-1)}if(e.key==='ArrowRight'){e.preventDefault();setGallery(galleryIndex+1)}});
-galleryDialog.addEventListener('close',()=>{if(returnFocus)returnFocus.focus();returnFocus=null;act(null)});
-galleryDialog.addEventListener('click',e=>{if(e.target===galleryDialog){const r=galleryDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)galleryDialog.close()}});
+const galleryDialog=mountGallery({getInitialIndex:()=>state.galleryShown,onOpen:()=>act(null),onClose:()=>act(null)});
 const mot=$('#motion');function updatePause(){mot.textContent=state.paused?'Продолжить анимацию':'Пауза анимации';mot.setAttribute('aria-pressed',String(state.paused))}
 mot.addEventListener('click',()=>{state.paused=!state.paused;updatePause()});updatePause();
 const screen=make(256,224), sg=screen.getContext('2d');const scope=make(144,80), og=scope.getContext('2d');const gauge=make(150,44), gg=gauge.getContext('2d');
