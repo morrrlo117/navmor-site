@@ -1,4 +1,4 @@
-import {galleryFrames,mountGallery} from './gallery.js?v=1';
+import {galleryFrames,mountGallery} from './gallery.js?v=2';
 import {W,H,config as C} from './scene-config.js?v=10';
 import {planeTransform,insidePolygon,fanPoint} from './projection.js?v=10';
 const $=s=>document.querySelector(s), canvas=$('#world'),ctx=canvas.getContext('2d',{alpha:false}), scene=$('#scene');
