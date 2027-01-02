@@ -2,7 +2,7 @@
 .home-bunker-page{--font:var(--navmor-font);min-width:0}
 .home-bunker-page main{display:block}
 /* Match the shared Lore fresco container at every viewport. */
-.home-scene-wrap{max-width:var(--navmor-scene-max-width,1640px);margin:0 auto;padding:12px 0 24px}
+.home-scene-wrap{width:var(--navmor-scene-width,83.333333%);max-width:var(--navmor-scene-max-width,1366.666667px);margin:0 auto;padding:12px 0 24px}
 .home-scene-wrap .view{width:100%;display:block;overflow:hidden;background:#0b0907;border:1px solid #6f5235;box-shadow:0 6px 20px #0007}
 .scene{position:relative;width:100%;aspect-ratio:1672/941;isolation:isolate;overflow:hidden;container-type:inline-size}
 .home-bunker-page .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
