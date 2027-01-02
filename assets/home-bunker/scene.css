@@ -1,7 +1,8 @@
 /* The approved animated v10 scene, inside the common public site layout. */
 .home-bunker-page{--font:var(--navmor-font);min-width:0}
 .home-bunker-page main{display:block}
-.home-scene-wrap{max-width:1180px;margin:0 auto;padding:12px 24px 24px}
+/* Match the shared Lore fresco container at every viewport. */
+.home-scene-wrap{max-width:var(--navmor-scene-max-width,1640px);margin:0 auto;padding:12px 0 24px}
 .home-scene-wrap .view{width:100%;display:block;overflow:hidden;background:#0b0907;border:1px solid #6f5235;box-shadow:0 6px 20px #0007}
 .scene{position:relative;width:100%;aspect-ratio:1672/941;isolation:isolate;overflow:hidden;container-type:inline-size}
 .home-bunker-page .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -23,4 +24,4 @@ button.node{background:transparent;color:inherit;font:inherit;padding:0}
 .scene-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#aa6b35;box-shadow:0 0 7px #ad6d36;margin-right:8px}
 .scene-status button{border:1px solid #655037;color:#d4be9e;background:#18140f;padding:6px 9px;font:inherit;cursor:pointer}
 .scene-status .mobile-hint{display:none}
-@media(max-width:780px),(pointer:coarse){.home-scene-wrap{padding:10px 12px 18px}.scene-status{flex-wrap:wrap;font-size:11px}.scene-status .desktop-hint{display:none}.scene-status .mobile-hint{display:block;order:3;flex:0 0 100%;font-size:12px;line-height:1.55}.node span{font-size:9px;padding:3px 4px}}
+@media(max-width:780px),(pointer:coarse){.home-scene-wrap{padding:10px 0 18px}.scene-status{flex-wrap:wrap;font-size:11px}.scene-status .desktop-hint{display:none}.scene-status .mobile-hint{display:block;order:3;flex:0 0 100%;font-size:12px;line-height:1.55}.node span{font-size:9px;padding:3px 4px}}
