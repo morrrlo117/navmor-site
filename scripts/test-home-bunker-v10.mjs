@@ -22,5 +22,5 @@ assert(source.includes('new URL(src,import.meta.url).href'));assert(gallery.incl
 assert(source.includes('localizedWireHeadPatch(assets.wireHeadArt)')&&source.includes('localizedTunnelPatch(assets.tunnelArt)')&&source.includes('g.lineWidth=1.85+rand()*.85')&&source.includes('skullSpray'));
 assert(source.includes('projectedShadow(sh,C.floor,[835,655],[830,470],rot+.24,.43)')&&!source.includes('projectedShadow(sh,C.rightWall'));
 assert(source.includes('clip(g,C.lab.lampFixture)')&&gallery.includes('galleryDialog.showModal()')&&source.includes('document.hidden')&&!source.includes('fetch('));
-assert(css.includes('aspect-ratio:1672/941')&&css.includes('max-width:1180px')&&css.includes('#scene[data-loading="true"] .fallback,'));
+assert(css.includes('aspect-ratio:1672/941')&&css.includes('max-width:var(--navmor-scene-max-width,1640px)')&&css.includes('#scene[data-loading="true"] .fallback,'));
 console.log('PASS: public v10 geometry, exact images, all 6 controls, both route bases, static isolation, mobile embed and animated effects.');

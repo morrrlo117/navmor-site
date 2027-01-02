@@ -17,5 +17,5 @@ for(const route of routes){
  assert.equal((header.match(/class="nav-gallery"/g)||[]).length,1);
  if(route&&route!=='mobile')assert(html.includes('gallery-standalone.js?v=1'));
 }
-const css=await fs.readFile('assets/home-bunker/scene.css','utf8');assert(css.includes('max-width:1180px;margin:0 auto;padding:12px 24px 24px'));assert(css.includes('aspect-ratio:1672/941'));assert(!css.includes('100svh')&&!css.includes('aspect-ratio:auto')&&!css.includes('width:clamp(100%'));
-console.log('PASS: identical generated menu and gallery on all 13 routes; one breadcrumb trail per route; fixed original aspect and common side margins.');
+const css=await fs.readFile('assets/home-bunker/scene.css','utf8');const common=await fs.readFile('src/components/site.css','utf8');assert(common.includes('--navmor-scene-max-width:1640px'));assert(common.includes('.scene-shell{max-width:var(--navmor-scene-max-width,1640px)'));assert(css.includes('max-width:var(--navmor-scene-max-width,1640px);margin:0 auto;padding:12px 0 24px'));assert(css.includes('.home-scene-wrap{padding:10px 0 18px}'));assert(css.includes('aspect-ratio:1672/941'));assert(!css.includes('100svh')&&!css.includes('aspect-ratio:auto')&&!css.includes('width:clamp(100%'));
+console.log('PASS: identical generated menu and gallery on all 13 routes; one breadcrumb trail per route; fixed original aspect and exact Lore container width at desktop and mobile.');
