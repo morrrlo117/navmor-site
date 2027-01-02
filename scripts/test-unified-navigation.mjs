@@ -12,7 +12,7 @@ for(const route of routes){
  if(!route||route==='mobile')assert(crumbs.includes('<li aria-current="page">Главная</li>'));
  else assert(crumbs.includes('href="'+base+'">Главная</a>'));
  if(route.startsWith('lore-'))assert(crumbs.includes('href="'+base+'about/">Лор</a>'));
- assert(html.includes('site.css?v=unified-nav2'));
+ assert(html.includes('site.css?v='+(!route||route==='mobile'?'unified-nav2':'sections-head1')));
  assert.equal((html.match(/<dialog id="gallery"/g)||[]).length,1);
  assert.equal((header.match(/class="nav-gallery"/g)||[]).length,1);
  if(route&&route!=='mobile')assert(html.includes('gallery-standalone.js?v=1'));
