@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--navmor-scene-max-width:1640px;--navmor-font:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--background:#100f0d;--text:#e2d4bd;--muted:#a09582;--gold:#bda176}
+:root{color-scheme:dark;--navmor-scene-width:83.333333%;--navmor-scene-max-width:1366.666667px;--navmor-font:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--background:#100f0d;--text:#e2d4bd;--muted:#a09582;--gold:#bda176}
 *{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:16px/1.6 var(--navmor-font)}
 .site-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 24px;padding:13px 15px;background:#080807;border-bottom:1px solid #392e23}
 .site-nav a,.site-footer a{color:inherit;text-decoration:none;font-weight:650;text-transform:uppercase;font-size:13px;letter-spacing:.04em}
@@ -36,7 +36,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #e6
 .site-nav a:hover{text-decoration:none;border-color:#805a3b;background:#281f15;color:#fff0d3}
 .header-cta,.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;font-weight:750;color:#f2d3a5;text-decoration:none;border:1px solid #9a754c;background:linear-gradient(180deg,#42301e,#241a0f);box-shadow:inset 0 0 0 2px #15110d;white-space:nowrap}
 .header-cta:hover,.button:hover{background:#59402a;color:#fff0cb;border-color:#e2bf8d}
-.scene-shell{max-width:var(--navmor-scene-max-width,1640px);margin:12px auto 0;border:1px solid #8a6743;box-shadow:0 9px 30px #000b;background:#0d0b09;overflow:hidden}
+.scene-shell{width:var(--navmor-scene-width,83.333333%);max-width:var(--navmor-scene-max-width,1366.666667px);margin:12px auto 0;border:1px solid #8a6743;box-shadow:0 9px 30px #000b;background:#0d0b09;overflow:hidden}
 .scene-shell .navmor-eye{width:100%;margin-left:0;margin-right:0}
 .scene-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,#2c2116,#17130d);padding:10px clamp(12px,2vw,24px);font:700 11px/1.4 var(--navmor-font);letter-spacing:.08em;color:#c7a57b;border-bottom:1px solid #61482f}
 .scene-caption i{display:inline-block;width:7px;height:7px;background:#a0bf89;box-shadow:0 0 9px #b1db8b;margin-right:8px}.scene-caption a{color:#e0c296}
@@ -139,3 +139,6 @@ button,input,textarea,select{font-family:var(--navmor-font)}
 @media(max-width:780px),(pointer:coarse){.archive-frame{grid-template-columns:32px minmax(0,1fr) 32px;gap:5px}.gallery-arrow{min-width:32px}.archive-source{display:none}.archive-frame img{height:min(49svh,390px)}}
 
 .archive-dialog{position:fixed;inset:clamp(8px,2vh,28px) auto auto 50%;margin:0;transform:translateX(-50%);max-height:min(700px,92svh)}
+
+/* 12-column desktop grid: reserve one column on each side; keep practical phone gutters. */
+@media (max-width:780px){:root{--navmor-scene-width:calc(100% - 24px)}}
