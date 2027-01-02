@@ -12,7 +12,7 @@ for(const {route,title} of inner){
  assert(!h.includes('class="back-link"'),route);
  assert(!h.includes('class="module-intro"'),route);
 }
-for(const route of ['', 'mobile/']){const h=await fs.readFile('dist/'+route+'index.html','utf8');assert(!h.includes('class="page-heading"'));assert(!h.includes('class="section-page"'));assert(h.includes('site.css?v=unified-nav2')&&h.includes('scene.css?v=10-width2'))}
+for(const route of ['', 'mobile/']){const h=await fs.readFile('dist/'+route+'index.html','utf8');assert(!h.includes('class="page-heading"'));assert(!h.includes('class="section-page"'));assert(h.includes('site.css?v=wordmark1')&&h.includes('scene.css?v=10-width2'))}
 const css=await fs.readFile('src/components/site.css','utf8');
 assert(css.includes('.section-page .page-heading .breadcrumbs{max-width:none;margin:0;padding:0;text-align:left}'));assert(css.includes('var(--navmor-font);letter-spacing:.045em;text-transform:uppercase;text-align:left'));
 console.log('PASS: all 11 inner routes share one breadcrumb + one uppercase monospace H1 preceding content; Home and mobile unchanged.');

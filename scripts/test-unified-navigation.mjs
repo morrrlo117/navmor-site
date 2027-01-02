@@ -5,14 +5,14 @@ let reference=null;
 for(const route of routes){
  const base=route?'../':'./',html=await fs.readFile('dist/'+(route?route+'/':'')+'index.html','utf8');
  const header=html.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0];
- assert(header,route);const normalized=header.replaceAll(base,'@@/').replaceAll(' aria-current="page"','');
+ assert(header,route);assert(header.includes('<span class="brand-wordmark">НАВЬМОР</span>'),route);assert(!header.includes('brand/emblem.jpg')&&!header.includes('NAV’MOR'),route);const normalized=header.replaceAll(base,'@@/').replaceAll(' aria-current="page"','');
  reference??=normalized;assert.equal(normalized,reference,route+' inconsistent header');
  const crumbs=html.match(/<nav class="breadcrumbs" aria-label="Хлебные крошки">[\s\S]*?<\/nav>/)?.[0];assert(crumbs,route);
  assert.equal((crumbs.match(/aria-current="page"/g)||[]).length,1);
  if(!route||route==='mobile')assert(crumbs.includes('<li aria-current="page">Главная</li>'));
  else assert(crumbs.includes('href="'+base+'">Главная</a>'));
  if(route.startsWith('lore-'))assert(crumbs.includes('href="'+base+'about/">Лор</a>'));
- assert(html.includes('site.css?v='+(!route||route==='mobile'?'unified-nav2':'sections-head1')));
+ assert(html.includes('site.css?v=wordmark1'));
  assert.equal((html.match(/<dialog id="gallery"/g)||[]).length,1);
  assert.equal((header.match(/class="nav-gallery"/g)||[]).length,1);
  if(route&&route!=='mobile')assert(html.includes('gallery-standalone.js?v=1'));
